@@ -16,7 +16,9 @@
   </div>
 
   <p style="margin-top: 15px;">
-    <%= link_to "New task", new_project_task_path(@project) %>
+    <%= turbo_frame_tag "new_task" do %>
+      <%= link_to "New task", new_project_task_path(@project) %>
+    <% end %>
   </p>
 </div>
 

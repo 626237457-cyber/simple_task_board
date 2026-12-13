@@ -1,0 +1,7 @@
+<%= turbo_stream.append "tasks", @task %>
+
+<%= turbo_stream.replace "new_task" do %>
+  <%= turbo_frame_tag "new_task" do %>
+    <%= link_to "New task", new_project_task_path(@project) %>
+  <% end %>
+<% end %>

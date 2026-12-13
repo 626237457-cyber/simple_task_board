@@ -1,22 +1,14 @@
-<div id="<%= dom_id task %>">
+<div id="<%= dom_id task %>" style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; border-radius: 5px; background: #fff; display: flex; justify-content: space-between; align-items: center;">
   <div>
-    <strong>Title:</strong>
-    <%= task.title %>
+    <h4 style="margin: 0; <%= 'text-decoration: line-through; color: gray;' if task.completed %>">
+      <%= task.title.presence || "(No title)" %>
+    </h4>
+    <small style="color: #666;">Due: <%= task.due_date || "N/A" %></small>
   </div>
-
-  <div>
-    <strong>Completed:</strong>
-    <%= task.completed %>
+  
+  <div style="display: flex; gap: 10px; align-items: center;">
+    <!-- 把 @project 改成 task.project -->
+    <%= link_to "Edit", edit_project_task_path(task.project, task), style: "text-decoration: none; color: blue;" %>
+    <%= button_to "Delete", project_task_path(task.project, task), method: :delete, style: "background: #ff4d4d; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer;" %>
   </div>
-
-  <div>
-    <strong>Due date:</strong>
-    <%= task.due_date %>
-  </div>
-
-  <div>
-    <strong>Project:</strong>
-    <%= task.project_id %>
-  </div>
-
 </div>
