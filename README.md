@@ -1,24 +1,13 @@
-# README
+# Simple Task Board
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A Rails + Turbo task board where projects have many tasks.
 
-Things you may want to cover:
+## Prerequisites
+- Ruby
+- Rails
+- SQLite3
 
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+## Setup
+```bash
+bundle install
+ruby bin/rails db:setup
