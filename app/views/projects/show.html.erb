@@ -1,0 +1,27 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @project %>
+
+<div style="margin-top: 30px; padding: 15px; background-color: #f9f9f9; border: 1px solid #ddd; border-radius: 5px;">
+  <h3>Tasks for this Project</h3>
+  
+  <div id="tasks">
+    <% if @project.tasks.any? %>
+      <% @project.tasks.each do |task| %>
+        <%= render task %>
+      <% end %>
+    <% else %>
+      <p>No tasks yet.</p>
+    <% end %>
+  </div>
+
+  <p style="margin-top: 15px;">
+    <%= link_to "New task", new_project_task_path(@project) %>
+  </p>
+</div>
+
+<div style="margin-top: 20px;">
+  <%= link_to "Edit this project", edit_project_path(@project) %> |
+  <%= link_to "Back to projects", projects_path %>
+  <%= button_to "Destroy this project", @project, method: :delete %>
+</div>

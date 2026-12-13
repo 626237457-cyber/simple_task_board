@@ -1,0 +1,42 @@
+<p style="color: green"><%= notice %></p>
+
+<h1>Projects</h1>
+
+<!-- 过滤与排序表单 -->
+<%= form_with url: projects_path, method: :get, local: true, style: "margin-bottom: 20px;" do |form| %>
+  <div style="display: flex; gap: 10px; align-items: center;">
+    <div>
+      <%= form.label :search, "Search by name:" %>
+      <%= form.text_field :search, value: params[:search] %>
+    </div>
+    <div>
+      <%= form.label :sort, "Sort by:" %>
+      <%= form.select :sort, options_for_select([["Newest", "created_at"], ["Name", "name"]], params[:sort]) %>
+    </div>
+    <%= form.submit "Filter & Sort" %>
+  </div>
+<% end %>
+
+<div id="projects">
+  <% @projects.each do |project| %>
+    <%= render project %>
+    <p>
+      <%= link_to "Show this project", project %>
+    </p>
+  <% end %>
+</div>
+
+<!-- 简单的分页导航 -->
+<div style="margin-top: 20px;">
+  <% if @page > 1 %>
+    <%= link_to "Previous", projects_path(search: params[:search], sort: params[:sort], page: @page - 1) %>
+  <% end %>
+  
+  <span style="margin: 0 10px;">Page <%= @page %></span>
+  
+  <% if @projects.size == @per_page %>
+    <%= link_to "Next", projects_path(search: params[:search], sort: params[:sort], page: @page + 1) %>
+  <% end %>
+</div>
+
+<%= link_to "New project", new_project_path %>
