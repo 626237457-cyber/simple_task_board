@@ -1,42 +1,41 @@
 <p style="color: green"><%= notice %></p>
 
-<h1>Projects</h1>
-
-<!-- 过滤与排序表单 -->
-<%= form_with url: projects_path, method: :get, local: true, style: "margin-bottom: 20px;" do |form| %>
-  <div style="display: flex; gap: 10px; align-items: center;">
-    <div>
-      <%= form.label :search, "Search by name:" %>
-      <%= form.text_field :search, value: params[:search] %>
-    </div>
-    <div>
-      <%= form.label :sort, "Sort by:" %>
-      <%= form.select :sort, options_for_select([["Newest", "created_at"], ["Name", "name"]], params[:sort]) %>
-    </div>
-    <%= form.submit "Filter & Sort" %>
+<div style="max-width: 800px; margin: 0 auto; font-family: sans-serif; padding-top: 20px;">
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h1>Projects</h1>
+    <%= link_to "New project", new_project_path, style: "background: #007bff; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px;" %>
   </div>
-<% end %>
 
-<div id="projects">
-  <% @projects.each do |project| %>
-    <%= render project %>
-    <p>
-      <%= link_to "Show this project", project %>
-    </p>
-  <% end %>
+  <div style="background: #f4f4f4; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+    <%= form_with url: projects_path, method: :get, local: true do |form| %>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <%= form.text_field :search, value: params[:search], placeholder: "Search by name...", style: "padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 200px;" %>
+        <%= form.select :sort, options_for_select([["Newest", "created_at"], ["Name", "name"]], params[:sort]), {}, style: "padding: 8px; border-radius: 4px;" %>
+        <%= form.submit "Filter & Sort", style: "padding: 8px 15px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;" %>
+      </div>
+    <% end %>
+  </div>
+
+  <div id="projects">
+    <% @projects.each do |project| %>
+      <div style="border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <%= render project %>
+        <div style="margin-top: 10px;">
+          <%= link_to "Show this project", project, style: "color: #007bff; text-decoration: none; font-weight: bold;" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center;">
+    <% if @page > 1 %>
+      <%= link_to "Previous", projects_path(search: params[:search], sort: params[:sort], page: @page - 1), style: "padding: 5px 10px; background: #eee; text-decoration: none; color: black; border-radius: 3px;" %>
+    <% end %>
+    
+    <span style="padding: 5px 10px;">Page <%= @page %></span>
+    
+    <% if @projects.size == @per_page %>
+      <%= link_to "Next", projects_path(search: params[:search], sort: params[:sort], page: @page + 1), style: "padding: 5px 10px; background: #eee; text-decoration: none; color: black; border-radius: 3px;" %>
+    <% end %>
+  </div>
 </div>
-
-<!-- 简单的分页导航 -->
-<div style="margin-top: 20px;">
-  <% if @page > 1 %>
-    <%= link_to "Previous", projects_path(search: params[:search], sort: params[:sort], page: @page - 1) %>
-  <% end %>
-  
-  <span style="margin: 0 10px;">Page <%= @page %></span>
-  
-  <% if @projects.size == @per_page %>
-    <%= link_to "Next", projects_path(search: params[:search], sort: params[:sort], page: @page + 1) %>
-  <% end %>
-</div>
-
-<%= link_to "New project", new_project_path %>
